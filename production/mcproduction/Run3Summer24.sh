@@ -5,6 +5,8 @@ GRIDPACK=$1
 SAMPLE=$2
 EVENTS=${3:-10000}
 NUMTHREADS=${4:-4}
+OUTPUT_TAG=$5
+
 FRAGMENT="HIG-RunIII2024Summer24wmLHEGS-00758"
 SEED=$(($(date +%s) % 100 + 1))
 
@@ -22,10 +24,7 @@ sed -i "s|cms.untracked.uint32(5000)|cms.untracked.uint32(${EVENTS})|g" Configur
 sed -i "s|generateConcurrently = cms.untracked.bool(False)|generateConcurrently = cms.untracked.bool(True)|g" Configuration/GenProduction/python/$FRAGMENT-fragment.py
 
 sed -i '/processParameters = cms.vstring(/,/)/c\processParameters = cms.vstring(\
-        '\''SpaceShower:dipoleRecoil = on'\'',\
-        '\''25:m0 = 125.0'\'',\
-        '\''25:onMode = off'\'',\
-        '\''25:onIfAny = 5 -5'\''),' Configuration/GenProduction/python/$FRAGMENT-fragment.py
+        '\''SpaceShower:dipoleRecoil = on'\''),' Configuration/GenProduction/python/$FRAGMENT-fragment.py
 
 rm -rf Configuration/GenProduction/python/.sys*
 
@@ -36,10 +35,10 @@ function source_cmssw() {
   if [ -r $CMSSW_VERSION/src ] ; then
     echo release $CMSSW_VERSION already exists
   else
-    scram p CMSSW $CMSSW_VERSION
+    cmsrel $CMSSW_VERSION
   fi
   cd $CMSSW_VERSION/src
-  eval `scram runtime -sh`
+  cmsenv
 
   if [ -d ../../Configuration ]; then
     mv ../../Configuration .
@@ -47,6 +46,18 @@ function source_cmssw() {
   scram b -j 4
   cd ../..
 }
+
+function source_cmssw_local() {
+  CMSSW_VERSION=$1
+  export SCRAM_ARCH=$2
+  source /cvmfs/cms.cern.ch/cmsset_default.sh
+  if [ -r /eos/user/a/aaarora/$CMSSW_VERSION ]; then
+    cd /eos/user/a/aaarora/$CMSSW_VERSION/src
+    cmsenv
+    cd -
+  fi
+}
+
 
 # cmsDriver command  
 source_cmssw CMSSW_14_0_19 el8_amd64_gcc12
@@ -105,15 +116,7 @@ cmsDriver.py  \
 
 cmsRun --numThreads ${NUMTHREADS} Run3Summer24DRPremix-00048_2_cfg.py || exit $? ;
 
-source_cmssw CMSSW_15_0_2 el8_amd64_gcc12
-# fix reweighting issue in cmssw
-cd $CMSSW_BASE/src
-git-cms-addpkg PhysicsTools/NanoAOD
-wget http://uaf-4.t2.ucsd.edu/~legianni/forAashay/patch_CMSSW_15_0_2
-git apply patch_CMSSW_15_0_2
-rm patch_CMSSW_15_0_2
-scram b -j ${NUMTHREADS}
-cd ../..
+source_cmssw_local CMSSW_15_0_2 el8_amd64_gcc12
 
 cmsDriver.py  \
   --python_filename Run3Summer24MiniAODv6-00091_1_cfg.py \
@@ -147,10 +150,18 @@ cmsDriver.py  \
 
 cmsRun --numThreads ${NUMTHREADS} Run3Summer24NanoAODv15-00091_1_cfg.py || exit $? ;
 
-# if output dir doesn't exist create it
-OUTPUT_DIR="/eos/user/a/aaarora/signal/Run3Summer24/${SAMPLE}_TuneCP5"
-if [ ! -d $OUTPUT_DIR ]; then
-  mkdir -p $OUTPUT_DIR
+FILE_NAME=$(uuidgen).root
+
+MINI_OUTPUT_DIR="/eos/user/a/aaarora/signal_${OUTPUT_TAG}/MINIAOD/Run3Summer24/${SAMPLE}_TuneCP5"
+if [ ! -d $MINI_OUTPUT_DIR ]; then
+  mkdir -p $MINI_OUTPUT_DIR
 fi
 
-cp ${SAMPLE}-NanoAODv15.root ${OUTPUT_DIR}/$(uuidgen).root
+cp ${SAMPLE}-MiniAODv6.root ${MINI_OUTPUT_DIR}/$FILE_NAME
+
+NANO_OUTPUT_DIR="/eos/user/a/aaarora/signal_${OUTPUT_TAG}/NANOAOD/Run3Summer24/${SAMPLE}_TuneCP5"
+if [ ! -d $NANO_OUTPUT_DIR ]; then
+  mkdir -p $NANO_OUTPUT_DIR
+fi
+
+cp ${SAMPLE}-NanoAODv15.root ${NANO_OUTPUT_DIR}/$FILE_NAME

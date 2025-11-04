@@ -9,12 +9,13 @@ usage() {
     echo "  year           - Production year (e.g., Run3Summer22, Run3Summer24)"
     echo "  sample_name    - Sample name for the job"
     echo "  gridpack_path  - Full path to the gridpack tarball"
+    echo "  output_tag     - Tag to identify the output directory"
     echo ""
     echo "Options:"
-    echo "  -n, --events     Number of events to generate (default: 3000)"
+    echo "  -n, --events     Number of events to generate (default: 2000)"
     echo "  -c, --cpus       Number of CPUs to request (default: 8)"
     echo "  -m, --memory     Memory to request (default: 8 GB)"
-    echo "  -q, --queue      Number of jobs to queue (default: 50)"
+    echo "  -q, --queue      Number of jobs to queue (default: 75)"
     echo "  -f, --flavour    Job flavour (default: nextweek)"
     echo "  --dry-run        Create submit file but don't submit"
     echo "  -h, --help       Show this help message"
@@ -26,19 +27,15 @@ usage() {
 EVENTS=2000
 CPUS=8
 MEMORY="8 GB"
-QUEUE_SIZE=75
+QUEUE_SIZE=50
 JOB_FLAVOUR="nextweek"
 DRY_RUN=false
-
-    echo "Error: Missing required arguments"
-    usage
-    exit 1
-fi
 
 YEAR=$1
 SAMPLE_NAME=$2
 GRIDPACK_PATH=$3
-shift 3
+OUTPUT_TAG=$4
+shift 4
 
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -96,7 +93,7 @@ echo "Creating condor submit file: ${SUBMIT_FILE}"
 cat > "${SUBMIT_FILE}" << EOF
 executable              = ${EXECUTABLE}
 
-arguments               = ${GRIDPACK_PATH} ${SAMPLE_NAME} ${EVENTS} \$(request_cpus)
+arguments               = ${GRIDPACK_PATH} ${SAMPLE_NAME} ${EVENTS} \$(request_cpus) ${OUTPUT_TAG}
 
 log                     = logs/\$(Cluster).\$(Process).log
 output                  = logs/\$(Cluster).\$(Process).out

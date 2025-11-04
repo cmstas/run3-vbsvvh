@@ -21,10 +21,7 @@ sed -i "s|cms.untracked.uint32(5000)|cms.untracked.uint32(${EVENTS})|g" Configur
 sed -i "s|generateConcurrently = cms.untracked.bool(False)|generateConcurrently = cms.untracked.bool(True)|g" Configuration/GenProduction/python/$FRAGMENT-fragment.py
 
 sed -i '/processParameters = cms.vstring(/,/)/c\processParameters = cms.vstring(\
-            '\''SpaceShower:dipoleRecoil = on'\'',\
-            '\''25:m0 = 125.0'\'',\
-            '\''25:onMode = off'\'',\
-            '\''25:onIfAny = 5 -5'\''),' Configuration/GenProduction/python/$FRAGMENT-fragment.py
+        '\''SpaceShower:dipoleRecoil = on'\''),' Configuration/GenProduction/python/$FRAGMENT-fragment.py
 
 rm -rf Configuration/GenProduction/python/.sys*
 
