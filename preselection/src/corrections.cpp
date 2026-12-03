@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cmath>
 #include <iostream>
 #include <map>
@@ -1936,14 +1937,23 @@ const correction::CorrectionSet &jetMassCorrections() {
     return *cs;
 }
 
-// RDF year -> era key of the payload; throws for an era without a fit.
+// RDF year -> era key of the payload. Empty for the 2022/2023 eras, which have no fit yet and are
+// left uncorrected; throws for any other era without a fit.
 std::string jetMassEra(const std::string &year) {
     static const StrMap eras = {{"2016preVFP", "2016preVFP"}, {"2016postVFP", "2016postVFP"}, {"2017", "2017"},
                                 {"2018", "2018"}, {"2024Prompt", "2024"}, {"2025", "2025"}};
+    static const std::unordered_set<std::string> no_fit = {"2022Re-recoBCD", "2022Re-recoE+PromptFG",
+                                                           "2023PromptC", "2023PromptD"};
     const auto it = eras.find(year);
-    if (it == eras.end())
-        throw std::runtime_error("JMS/JMR: no correction for year '" + year + "' in " + kJMSRPayload);
-    return it->second;
+    if (it != eras.end()) return it->second;
+    if (no_fit.count(year)) {
+        static std::atomic_flag warned = ATOMIC_FLAG_INIT;
+        if (!warned.test_and_set())
+            std::cout << "Warning: no JMS/JMR fit for " << year << " in " << kJMSRPayload
+                      << "; the GloParT mass is left uncorrected and its JMS/JMR variations equal the nominal." << std::endl;
+        return "";
+    }
+    throw std::runtime_error("JMS/JMR: no correction for year '" + year + "' in " + kJMSRPayload);
 }
 
 } // anonymous namespace
@@ -1967,6 +1977,7 @@ RNode applyJetMassCorrections(const std::string& mass_col, const std::string& pt
         return [=](const std::string &year, RVec<float> m, const RVec<float> &pt, const RVec<float> &kick) {
             if (m.empty()) return m;
             const std::string era = jetMassEra(year);
+            if (era.empty()) return m;
             for (size_t i = 0; i < m.size(); ++i) {
                 const double jet_pt = static_cast<double>(pt[i]);
                 const float s = static_cast<float>(scale->evaluate({era, kJMSRWorkingPoint, 0.0, jet_pt, jms_syst}));
