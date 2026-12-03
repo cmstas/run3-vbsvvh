@@ -207,6 +207,7 @@ RNode LeptonSelections(RNode df_)
     df = df.Define("_electronSel_pt",     "electron_pt[electron_isLoose]")
            .Define("_electronSel_eta",    "electron_eta[electron_isLoose]")
            .Define("_electronSel_SC_eta", "electron_SC_eta[electron_isLoose]")
+           .Define("_electronSel_phi",    "electron_phi[electron_isLoose]")
            // True for every entry by construction. Lets applyElectronIDScaleFactors reuse the
            // per-electron machinery of applyElectronMixedIDScaleFactors for the single-WP case.
            .Define("_electronSel_isLoose", "electron_isLoose[electron_isLoose]");
@@ -218,6 +219,7 @@ RNode LeptonSelections(RNode df_)
     // working point per electron.
     df = df.Define("_electronSelAll_pt",      "electron_pt")
            .Define("_electronSelAll_SC_eta",  "electron_SC_eta")
+           .Define("_electronSelAll_phi",     "electron_phi")
            .Define("_electronSelAll_isLoose", "electron_isLoose");
     // Counter for these selection level leptons
     df = df.Define("nLep_Sel", "nMuon_Loose + nElectron_Loose");
