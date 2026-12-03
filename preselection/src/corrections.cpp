@@ -1,4 +1,5 @@
 #include "corrections.h"
+#include "btag_settings.h"
 
 #include <algorithm>
 #include <array>
@@ -174,7 +175,6 @@ const StrMap& fatJetEnergyResolution_JER_unc_name() { static const StrMap m = ma
 
 // --- B-tagging -----------------------------------------------------------------------
 
-// Note: Re-using the 2024 payload for 2022-2023 (same Run3-24... file).
 // 2025 recommendation: https://btv-wiki.docs.cern.ch/ScaleFactors/Run3Prompt25/
 // Payload versions are pinned, not `latest`; keep them in sync with
 // bTaggingScaleFactors in weights.h.
@@ -186,10 +186,10 @@ const CSetMap& btaggingCorrections() {
             {"2016postVFP",           "Run2-2016postVFP-UL-NanoAODv15/2026-06-18"},
             {"2017",                  "Run2-2017-UL-NanoAODv15/2026-06-18"},
             {"2018",                  "Run2-2018-UL-NanoAODv15/2026-06-18"},
-            {"2022Re-recoBCD",        "Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-10-14"},
-            {"2022Re-recoE+PromptFG", "Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-10-14"},
-            {"2023PromptC",           "Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-10-14"},
-            {"2023PromptD",           "Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-10-14"},
+            {"2022Re-recoBCD",        "Run3-22CDSep23-Summer22-NanoAODv12/2025-08-20"},
+            {"2022Re-recoE+PromptFG", "Run3-22EFGSep23-Summer22EE-NanoAODv12/2025-08-20"},
+            {"2023PromptC",           "Run3-23CSep23-Summer23-NanoAODv12/2025-08-20"},
+            {"2023PromptD",           "Run3-23DSep23-Summer23BPix-NanoAODv12/2025-08-20"},
             {"2024Prompt",            "Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-10-14"},
             {"2025",                  "Run3-25Prompt-Summer24-NanoAODv15/2026-10-14"},
         };
@@ -205,7 +205,7 @@ const CSetMap& btaggingCorrections() {
 std::unordered_map<std::string, float> makeBtagWPMap(const std::string& wp) {
     std::unordered_map<std::string, float> out;
     for (const auto& [year, cs] : btaggingCorrections())
-        out.emplace(year, cs.at("UParTAK4_wp_values")->evaluate({wp}));
+        out.emplace(year, cs.at(bTagPayloadPrefix(year) + "_wp_values")->evaluate({wp}));
     return out;
 }
 const std::unordered_map<std::string, float>& btaggingWPMap_Loose()  { static const auto m = makeBtagWPMap("L"); return m; }

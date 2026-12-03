@@ -413,6 +413,10 @@ const std::unordered_map<std::string, std::string> bTaggingScaleFactors_HF_corrn
     {"2016postVFP", "UParTAK4_comb"},
     {"2017", "UParTAK4_comb"},
     {"2018", "UParTAK4_comb"},
+    {"2022Re-recoBCD", "particleNet_comb"},
+    {"2022Re-recoE+PromptFG", "particleNet_comb"},
+    {"2023PromptC", "particleNet_comb"},
+    {"2023PromptD", "particleNet_comb"},
     {"2024Prompt", "UParTAK4_comb"},
     {"2025", "UParTAK4_comb"}
 };
@@ -422,6 +426,10 @@ const std::unordered_map<std::string, std::string> bTaggingScaleFactors_LF_corrn
     {"2016postVFP", "UParTAK4_light"},
     {"2017", "UParTAK4_light"},
     {"2018", "UParTAK4_light"},
+    {"2022Re-recoBCD", "particleNet_light"},
+    {"2022Re-recoE+PromptFG", "particleNet_light"},
+    {"2023PromptC", "particleNet_light"},
+    {"2023PromptD", "particleNet_light"},
     {"2024Prompt", "UParTAK4_light"},
     {"2025", "UParTAK4_light"}
 };
