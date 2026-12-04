@@ -5,7 +5,7 @@
   {
    "name": "Xbb_SF",
    "version": 1,
-   "description": "GloParT-3 Xbb (XbbVsQCD) tagging SF, 2025, for true b jets with m_SD in [40, 250] GeV (mu-tagged method). Cumulative: the SF of score > WP, score = Xbb / (Xbb + QCD). Piecewise linear in WP between the measured points 0.50, 0.60, 0.70, 0.80, 0.90, 0.99; a WP outside [0.50, 0.99] is an error. pt clamped; above 800 GeV the last measured bin's nominal with 3x its up/down distances. No eta dependence. systematic: nom/up/down, absolute SF values. Source: provider file Xbb_SF_2025.json",
+   "description": "GloParT-3 Xbb (XbbVsQCD) tagging SF, 2025, for true b jets with m_SD in [40, 250] GeV (mu-tagged method). Cumulative: the SF of score > WP, score = Xbb / (Xbb + QCD). Piecewise linear in WP between the measured points 0.50, 0.60, 0.70, 0.80, 0.90, 0.99; a WP outside [0.50, 0.99] is an error. pt clamped; the last pt bin is open-ended and used as delivered for all higher pt. No eta dependence. systematic: nom/up/down, absolute SF values. Source: provider file Xbb_SF_2025.json",
    "inputs": [
     {
      "name": "WP",
@@ -47,7 +47,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -254,57 +253,6 @@
           }
          }
         ]
-       },
-       {
-        "nodetype": "category",
-        "input": "systematic",
-        "content": [
-         {
-          "key": "nom",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            0.954,
-            0.10000000000000012
-           ]
-          }
-         },
-         {
-          "key": "up",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.1309999999999998,
-            0.04000000000000004
-           ]
-          }
-         },
-         {
-          "key": "down",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            0.7769999999999998,
-            0.16000000000000017
-           ]
-          }
-         }
-        ]
        }
       ],
       "flow": "clamp"
@@ -317,7 +265,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -524,57 +471,6 @@
           }
          }
         ]
-       },
-       {
-        "nodetype": "category",
-        "input": "systematic",
-        "content": [
-         {
-          "key": "nom",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            0.9960000000000007,
-            0.029999999999998923
-           ]
-          }
-         },
-         {
-          "key": "up",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.1730000000000005,
-            -0.030000000000001144
-           ]
-          }
-         },
-         {
-          "key": "down",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            0.8190000000000005,
-            0.08999999999999898
-           ]
-          }
-         }
-        ]
        }
       ],
       "flow": "clamp"
@@ -587,7 +483,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -794,57 +689,6 @@
           }
          }
         ]
-       },
-       {
-        "nodetype": "category",
-        "input": "systematic",
-        "content": [
-         {
-          "key": "nom",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.0519999999999992,
-            -0.04999999999999889
-           ]
-          }
-         },
-         {
-          "key": "up",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.0609999999999988,
-            0.13000000000000111
-           ]
-          }
-         },
-         {
-          "key": "down",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.0429999999999966,
-            -0.22999999999999557
-           ]
-          }
-         }
-        ]
        }
       ],
       "flow": "clamp"
@@ -857,7 +701,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -1064,57 +907,6 @@
           }
          }
         ]
-       },
-       {
-        "nodetype": "category",
-        "input": "systematic",
-        "content": [
-         {
-          "key": "nom",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.1399999999999992,
-            -0.15999999999999906
-           ]
-          }
-         },
-         {
-          "key": "up",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.0530000000000015,
-            0.13999999999999793
-           ]
-          }
-         },
-         {
-          "key": "down",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.2270000000000025,
-            -0.46000000000000274
-           ]
-          }
-         }
-        ]
        }
       ],
       "flow": "clamp"
@@ -1127,7 +919,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -1334,57 +1125,6 @@
           }
          }
         ]
-       },
-       {
-        "nodetype": "category",
-        "input": "systematic",
-        "content": [
-         {
-          "key": "nom",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.2860000000000005,
-            -0.32222222222222263
-           ]
-          }
-         },
-         {
-          "key": "up",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            0.7789999999999991,
-            0.444444444444445
-           ]
-          }
-         },
-         {
-          "key": "down",
-          "value": {
-           "nodetype": "formula",
-           "expression": "[0]+[1]*x",
-           "parser": "TFormula",
-           "variables": [
-            "WP"
-           ],
-           "parameters": [
-            1.793000000000001,
-            -1.0888888888888901
-           ]
-          }
-         }
-        ]
        }
       ],
       "flow": "clamp"
@@ -1396,7 +1136,7 @@
   {
    "name": "Xbb_eff_MC",
    "version": 1,
-   "description": "Candle MC efficiency of true b jets to pass score > WP, for the fail SF (1 - SF*eff)/(1 - eff) and the multi-WP category weights. Piecewise linear in WP between 0.50, 0.60, 0.70, 0.80, 0.90, 0.99; pt clamped, above 800 GeV the last measured bin. No uncertainty. Source: provider file Xbb_effMC_correctionlib.json, era 2025",
+   "description": "Candle MC efficiency of true b jets to pass score > WP, for the fail SF (1 - SF*eff)/(1 - eff) and the multi-WP category weights. Piecewise linear in WP between 0.50, 0.60, 0.70, 0.80, 0.90, 0.99; pt clamped, the last pt bin open-ended. No uncertainty. Source: provider file Xbb_effMC_correctionlib.json, era 2025",
    "inputs": [
     {
      "name": "WP",
@@ -1433,7 +1173,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -1484,18 +1223,6 @@
          0.9146216038671181,
          -0.7442861266496033
         ]
-       },
-       {
-        "nodetype": "formula",
-        "expression": "[0]+[1]*x",
-        "parser": "TFormula",
-        "variables": [
-         "WP"
-        ],
-        "parameters": [
-         0.9146216038671181,
-         -0.7442861266496033
-        ]
        }
       ],
       "flow": "clamp"
@@ -1508,7 +1235,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -1559,18 +1285,6 @@
          0.9649009133290534,
          -0.8280849757528288
         ]
-       },
-       {
-        "nodetype": "formula",
-        "expression": "[0]+[1]*x",
-        "parser": "TFormula",
-        "variables": [
-         "WP"
-        ],
-        "parameters": [
-         0.9649009133290534,
-         -0.8280849757528288
-        ]
        }
       ],
       "flow": "clamp"
@@ -1583,7 +1297,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -1634,18 +1347,6 @@
          1.0860672276406398,
          -1.0011797104836664
         ]
-       },
-       {
-        "nodetype": "formula",
-        "expression": "[0]+[1]*x",
-        "parser": "TFormula",
-        "variables": [
-         "WP"
-        ],
-        "parameters": [
-         1.0860672276406398,
-         -1.0011797104836664
-        ]
        }
       ],
       "flow": "clamp"
@@ -1658,7 +1359,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -1709,18 +1409,6 @@
          1.3247508708881144,
          -1.2995342645430097
         ]
-       },
-       {
-        "nodetype": "formula",
-        "expression": "[0]+[1]*x",
-        "parser": "TFormula",
-        "variables": [
-         "WP"
-        ],
-        "parameters": [
-         1.3247508708881144,
-         -1.2995342645430097
-        ]
        }
       ],
       "flow": "clamp"
@@ -1733,7 +1421,6 @@
        300.0,
        350.0,
        425.0,
-       800.0,
        13000.0
       ],
       "content": [
@@ -1771,18 +1458,6 @@
         "parameters": [
          1.8623906017967677,
          -1.8672303802117554
-        ]
-       },
-       {
-        "nodetype": "formula",
-        "expression": "[0]+[1]*x",
-        "parser": "TFormula",
-        "variables": [
-         "WP"
-        ],
-        "parameters": [
-         1.571069826286239,
-         -1.5732219927631481
         ]
        },
        {

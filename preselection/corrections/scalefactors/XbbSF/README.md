@@ -67,10 +67,11 @@ integers are rejected.
 - A WP outside [0.5, 0.99] raises an error.
 - pT outside the bins is clamped: below 250 GeV the first bin is used, above the last bin edge
   (13000 GeV) the last bin is used.
-- High pT, as for Wqq: the provider's last pT bin (from 450 GeV in Run 2, 425 GeV in Run 3) is open-ended.
-  It is used up to 800 GeV; above 800 GeV the SF is the same nominal with 3x its up/down distances
-  (`HIGH_PT_EDGE` and `HIGH_PT_UNC_SCALE` in `make_xbb_sf_jsons.py`). The efficiency above 800 GeV is
-  the last bin's. The value tables below are the provider's (without the 3x).
+- High pT: the provider's last pT bin (from 450 GeV in Run 2, 425 GeV in Run 3) is open-ended, and its
+  SF and uncertainty are used as delivered for all higher pT, as the provider recommends. Unlike Wqq
+  (whose measurement ends at 800 GeV), there is no extra high-pT bin and no inflated uncertainty.
+- Only true b jets from H->bb get the SF (`FatJet_genMatch` 5 in RDF); Z->bb jets do not, as agreed
+  with the provider.
 
 ## Values contained in files
 

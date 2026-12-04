@@ -16,9 +16,9 @@ Each file holds
 Both are piecewise linear in WP between the measured working points, so any WP
 in [first, last] is valid and the measured points are reproduced exactly; a WP
 outside that range is an error. pT is clamped to the measured bins. The
-provider's last pT bin is open-ended; as for Wqq, it is kept up to
-HIGH_PT_EDGE, and above it one more bin repeats its nominal with its up/down
-distances multiplied by HIGH_PT_UNC_SCALE (the efficiency is repeated as is).
+provider's pT bins are kept as delivered: the last one is open-ended (up to 13000
+GeV) and its SF and uncertainty are used for all higher pT, as the provider
+recommends (no extra high-pT bin or inflated uncertainty, unlike Wqq).
 
 Usage:
     python3 make_xbb_sf_jsons.py --provider DIR [--outdir DIR]
@@ -47,11 +47,6 @@ ERAS = {
 }
 SYSTEMATICS = ("nom", "up", "down")
 
-# The provider's last pt bin runs to OPEN_PT_EDGE; it is cut at HIGH_PT_EDGE (as Wqq),
-# and the bin above gets HIGH_PT_UNC_SCALE times the uncertainty.
-OPEN_PT_EDGE = 13000.0
-HIGH_PT_EDGE = 800.0
-HIGH_PT_UNC_SCALE = 3.0
 # The WP binning is [lo, hi): nudge the last edge so the last measured WP itself is valid.
 LAST_WP_NUDGE = 1e-6
 WP_DIGITS = 6
@@ -136,55 +131,34 @@ def linear_segment(w0, v0, w1, v1, wp_input):
     }
 
 
-def with_high_pt_bin(cells, with_systematic):
-    """Repeat the open-ended last bin above HIGH_PT_EDGE, with the inflated uncertainty for the SF."""
-    last = cells[-1]
-    if not with_systematic:
-        return cells + [last]
-    nom = last["nom"]
-    return cells + [{
-        "nom": nom,
-        "up": nom + HIGH_PT_UNC_SCALE * (last["up"] - nom),
-        "down": max(0.0, nom - HIGH_PT_UNC_SCALE * (nom - last["down"])),
-    }]
-
-
-def output_pt_edges(pt_edges):
-    if pt_edges[-1] != OPEN_PT_EDGE or pt_edges[-2] >= HIGH_PT_EDGE:
-        raise ValueError(f"expected an open-ended last pt bin below {HIGH_PT_EDGE:g} GeV, got {pt_edges}")
-    return pt_edges[:-1] + [HIGH_PT_EDGE, OPEN_PT_EDGE]
-
-
 def interpolated_node(era_table, pt_edges, with_systematic):
     """WP binning (piecewise linear) -> pt binning -> [systematic] -> formula."""
     wps = sorted(era_table, key=float)
     wp_values = [float(w) for w in wps]
     wp_edges = wp_values[:-1] + [wp_values[-1] + LAST_WP_NUDGE]
-    out_pt_edges = output_pt_edges(pt_edges)
-    cells = {w: with_high_pt_bin(era_table[w], with_systematic) for w in wps}
 
     segments = []
     for i in range(len(wps) - 1):
         lo, hi = wps[i], wps[i + 1]
         pt_content = []
-        for ipt in range(len(out_pt_edges) - 1):
+        for ipt in range(len(pt_edges) - 1):
             if with_systematic:
                 pt_content.append({
                     "nodetype": "category",
                     "input": "systematic",
                     "content": [
-                        {"key": s, "value": linear_segment(wp_values[i], cells[lo][ipt][s],
-                                                           wp_values[i + 1], cells[hi][ipt][s], "WP")}
+                        {"key": s, "value": linear_segment(wp_values[i], era_table[lo][ipt][s],
+                                                           wp_values[i + 1], era_table[hi][ipt][s], "WP")}
                         for s in SYSTEMATICS
                     ],
                 })
             else:
-                pt_content.append(linear_segment(wp_values[i], cells[lo][ipt],
-                                                 wp_values[i + 1], cells[hi][ipt], "WP"))
+                pt_content.append(linear_segment(wp_values[i], era_table[lo][ipt],
+                                                 wp_values[i + 1], era_table[hi][ipt], "WP"))
         segments.append({
             "nodetype": "binning",
             "input": "pt",
-            "edges": out_pt_edges,
+            "edges": pt_edges,
             "content": pt_content,
             "flow": "clamp",
         })
@@ -201,9 +175,8 @@ def sf_correction(era_table, pt_edges, year, provenance):
             f"GloParT-3 Xbb (XbbVsQCD) tagging SF, {year}, for true b jets with m_SD in [40, 250] GeV "
             "(mu-tagged method). Cumulative: the SF of score > WP, score = Xbb / (Xbb + QCD). "
             f"Piecewise linear in WP between the measured points {', '.join(wps)}; a WP outside "
-            f"[{wps[0]}, {wps[-1]}] is an error. pt clamped; above {HIGH_PT_EDGE:g} GeV the last "
-            f"measured bin's nominal with {HIGH_PT_UNC_SCALE:g}x its up/down distances. No eta "
-            f"dependence. systematic: nom/up/down, absolute SF values. Source: {provenance}"
+            f"[{wps[0]}, {wps[-1]}] is an error. pt clamped; the last pt bin is open-ended and used as "
+            f"delivered for all higher pt. No eta dependence. systematic: nom/up/down, absolute SF values. Source: {provenance}"
         ),
         "inputs": [
             {"name": "WP", "type": "real", "description": "Working point on the score (score > WP)"},
@@ -223,8 +196,7 @@ def eff_correction(era_table, pt_edges, provenance):
         "description": (
             "Candle MC efficiency of true b jets to pass score > WP, for the fail SF "
             "(1 - SF*eff)/(1 - eff) and the multi-WP category weights. Piecewise linear in WP "
-            f"between {', '.join(wps)}; pt clamped, above {HIGH_PT_EDGE:g} GeV the last measured "
-            f"bin. No uncertainty. Source: {provenance}"
+            f"between {', '.join(wps)}; pt clamped, the last pt bin open-ended. No uncertainty. Source: {provenance}"
         ),
         "inputs": [
             {"name": "WP", "type": "real", "description": "Working point on the score (score > WP)"},
