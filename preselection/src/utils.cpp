@@ -515,10 +515,15 @@ void saveSnapshot(RNode df, const std::string &outputDir, const std::string &out
             }
         }
 
-        // Optionally store LHE-level parton kinematics (signal only).
-        // ROOT creates the nLHEPart count branch automatically.
+        // Optionally store LHE-level parton kinematics (signal only), skipping any
+        // that are absent from the input. ROOT creates the nLHEPart count branch automatically.
         if (storeLHE) {
             for (auto &&colName : {"LHEPart_pdgId", "LHEPart_pt", "LHEPart_eta", "LHEPart_phi", "LHEPart_mass"}) {
+                if (std::find(lheColNames.begin(), lheColNames.end(), colName) == lheColNames.end()) {
+                    std::cerr << "WARNING: --lhe requested but column " << colName
+                              << " not found in input; skipping." << std::endl;
+                    continue;
+                }
                 if (std::find(final_variables.begin(), final_variables.end(), colName) == final_variables.end()) {
                     final_variables.push_back(colName);
                 }
