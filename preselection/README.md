@@ -183,6 +183,8 @@ In the postprocessor, multiply `_nom` into the event weight for every fat jet wh
 
 Payloads are `corrections/scalefactors/WqqSF/Wqq_SF_<year>.json` (2016preVFP, 2016postVFP, 2017, 2018, 2024Prompt, 2025), see [`corrections/scalefactors/WqqSF/README_per_era.md`](corrections/scalefactors/WqqSF/README_per_era.md). pT is clamped to the measured bins; above 800 GeV the 400–800 GeV value is used with 3× its uncertainty. A WP outside 0.40–0.98 is an error, so looser cuts (e.g. score > 0.1) get no Wqq SF.
 
+2022/2023 have no payload yet. Their true W jets get SFs of 1, with `_up` / `_down` equal to `_nom` (so no Wqq uncertainty), and a one-time warning is printed. Any other era without a payload stops the job with an error.
+
 
 ---
 ## Details on the condor batch submission
