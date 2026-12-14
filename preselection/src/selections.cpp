@@ -208,6 +208,7 @@ RNode LeptonSelections(RNode df_)
     df = df.Define("_electronSel_pt",     "electron_pt[electron_isLoose]")
            .Define("_electronSel_eta",    "electron_eta[electron_isLoose]")
            .Define("_electronSel_SC_eta", "electron_SC_eta[electron_isLoose]")
+           .Define("_electronSel_phi",    "electron_phi[electron_isLoose]")
            // True for every entry by construction. Lets applyElectronIDScaleFactors reuse the
            // per-electron machinery of applyElectronMixedIDScaleFactors for the single-WP case.
            .Define("_electronSel_isLoose", "electron_isLoose[electron_isLoose]");
@@ -219,6 +220,7 @@ RNode LeptonSelections(RNode df_)
     // working point per electron.
     df = df.Define("_electronSelAll_pt",      "electron_pt")
            .Define("_electronSelAll_SC_eta",  "electron_SC_eta")
+           .Define("_electronSelAll_phi",     "electron_phi")
            .Define("_electronSelAll_isLoose", "electron_isLoose");
     // Counter for these selection level leptons
     df = df.Define("nLep_Sel", "nMuon_Loose + nElectron_Loose");
@@ -313,17 +315,20 @@ RNode AK4JetsSelection(RNode df_, bool cleanAgainstFJ, std::string affix)
 RNode AK4JetProperties(RNode df_)
 {
     df_ = applyJetVetoMaps(df_);
-    // Jets outside the b-tagging acceptance (|eta| < 2.4 in 2016, 2.5 otherwise),
-    // where SFs and efficiencies are not defined, never pass a b-tagging WP.
-    df_ = df_.Define("_Jet_btagUParTAK4B_inEta",
-                     [](const std::string &year, const RVec<float> &score, const RVec<float> &eta) {
+    // UParTAK4, or particleNet for 2022/2023 (bTagUsesParticleNet). Jets outside the b-tagging
+    // acceptance (|eta| < 2.4 in 2016, 2.5 otherwise), where SFs and efficiencies are not
+    // defined, never pass a b-tagging WP.
+    df_ = df_.Define("_Jet_btagB_inEta",
+                     [](const std::string &year, const RVec<float> &upart, const RVec<float> &pnet,
+                        const RVec<float> &eta) {
+                         const auto &score = bTagUsesParticleNet(year) ? pnet : upart;
                          return Where(abs(eta) < bTagMaxAbsEta(year), score, -1.f);
-                     }, {"year", "Jet_btagUParTAK4B", "Jet_eta"});
-    return df_.Define("Jet_isTightBTag", isbTagTight, {"year", "_Jet_btagUParTAK4B_inEta"})
-              .Define("Jet_isMediumBTag", isbTagMedium, {"year", "_Jet_btagUParTAK4B_inEta"})
-              .Define("Jet_isLooseBTag", isbTagLoose, {"year", "_Jet_btagUParTAK4B_inEta"})
-              .Define("Jet_isExtraTightBTag", isbTagExtraTight, {"year", "_Jet_btagUParTAK4B_inEta"})
-              .Define("Jet_isExtraExtraTightBTag", isbTagExtraExtraTight, {"year", "_Jet_btagUParTAK4B_inEta"});
+                     }, {"year", "Jet_btagUParTAK4B", "Jet_btagPNetB", "Jet_eta"});
+    return df_.Define("Jet_isTightBTag", isbTagTight, {"year", "_Jet_btagB_inEta"})
+              .Define("Jet_isMediumBTag", isbTagMedium, {"year", "_Jet_btagB_inEta"})
+              .Define("Jet_isLooseBTag", isbTagLoose, {"year", "_Jet_btagB_inEta"})
+              .Define("Jet_isExtraTightBTag", isbTagExtraTight, {"year", "_Jet_btagB_inEta"})
+              .Define("Jet_isExtraExtraTightBTag", isbTagExtraExtraTight, {"year", "_Jet_btagB_inEta"});
 }
 
 
@@ -340,6 +345,11 @@ RNode AK8JetsSelection(RNode df_, bool isData, const std::string &channel)
     // for AK8 and is not stacked on top of it. Defined before applyObjectMaskNewAffix so the
     // masked fatjet_massGloParT3 alias is created with the rest of the collection.
     df = df.Define("FatJet_massGloParT3", "FatJet_globalParT3_massCorrX2p * _FatJet_rawmass");
+    // GloParT JMS/JMR (MC, every fat jet, see corrections.h), at the nominal FatJet_pt. Also defines
+    // FatJet_massGloParT3_uncorr and the _jmsUp/_jmsDown/_jmrUp/_jmrDown variations, here so they get
+    // fatjet_ aliases too (they do not change the good-fat-jet mask).
+    if (!isData)
+        df = applyJetMassCorrections("FatJet_massGloParT3", "FatJet_pt", df);
 
     // GloParT tagging discriminants, built from the raw score outputs as signal / (signal + QCD):
     //   Hbb = Xbb / (Xbb + QCD)

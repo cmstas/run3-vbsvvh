@@ -42,9 +42,30 @@ xsec_dict = {
             "VBSWWH_SS_c2v1p0_c3_10p0": 5.075e-04,
             "VBSWZH_c2v1p0_c3_10p0"   : 7.107e-04,
             "VBSZZH_c2v1p0_c3_10p0"   : 4.690e-04,
+
+            # 22/23 samples (PFNano v14 skim v40) - same cross sections as above
+            "VBSWWH_OSWW_C2V_1p0_C3_1p0_13p6TeV": 7.233e-04,
+            "VBSWWH_OSWW_C2V_1p5_C3_1p0_13p6TeV": 1.277e-03,
+            "VBSWWH_OSWW_C2V_1p0_C3_10p0_13p6TeV": 1.789e-03,
+            "VBSWWH_SSWW_C2V_1p0_C3_1p0_13p6TeV": 3.590e-04,
+            "VBSWWH_SSWW_C2V_1p5_C3_1p0_13p6TeV": 7.359e-04,
+            "VBSWWH_SSWW_C2V_1p0_C3_10p0_13p6TeV": 5.075e-04,
+            "VBSWZH_C2V_1p0_C3_1p0_13p6TeV": 4.740e-04,
+            "VBSWZH_C2V_1p5_C3_1p0_13p6TeV": 8.252e-04,
+            "VBSWZH_C2V_1p0_C3_10p0_13p6TeV": 7.107e-04,
+            "VBSZZH_C2V_1p0_C3_1p0_13p6TeV": 1.250e-04,
+            "VBSZZH_C2V_1p5_C3_1p0_13p6TeV": 4.378e-04,
+            "VBSZZH_C2V_1p0_C3_10p0_13p6TeV": 4.690e-04,
         },
 
         "bkg" : {
+
+            # From tWZ analysis https://cms-alcm.web.cern.ch/notes/CMS-AN-2024-226/AN2024_226_v13.pdf
+            "TWZ-TtoLNu-WtoLNu-Zto2L-DR1_TuneCP5_13p6TeV" : 0.00158,
+
+            # qq ZH from https://gitlab.cern.ch/LHCHIGGSXS/LHCHXSWG1/crosssections/-/tree/master/R5?ref_type=heads
+            # With H->ZZ BR of 0.0264, and nlep>=4 filter eff of 3*0.101*0.101*(1-0.101) + 0.101**3
+            "ZH-Hto2Z_Fil-4L_Par-M-125_TuneCP5_13p6TeV": 0.000616,
 
             # V+jets HT-binned, LO. GenXSecAnalyzer over the complete datasets via CRAB
             # (Maria Mazza 2026-09-16). Quoted to 4 s.f.: the GenXSecAnalyzer statistical
@@ -112,6 +133,7 @@ xsec_dict = {
             # new xsec values from HZZ, multiplied by 1.7 (original values in comments)
             # https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/prod/samplesNano_2024_MC.csv#L45
             "GluGluToContinto2Zto2E2Mu_TuneCP5_13p6TeV": 0.01061067, # 0.00624157 from HZZ * 1.7
+            "GluGlutoContinto2Zto2E2Mu_TuneCP5_13p6TeV": 0.01061067, # 22/23 sample (2022EE/2023/2023BPix spelling) - same cross section as above
             "GluGlutoContinto2Zto4E_TuneCP5_13p6TeV": 0.00516078, # 0.00303575 from HZZ * 1.7
             "GluGlutoContinto2Zto4Mu_TuneCP5_13p6TeV": 0.00516078, # 0.00303575 from HZZ * 1.7
             "GluGlutoContinto2Zto4Tau_TuneCP5_13p6TeV": 0.00516078, # 0.00303575 from HZZ * 1.7
@@ -188,10 +210,10 @@ xsec_dict = {
             #"TTBBto2L2Nu_TuneCP5_13p6TeV" : , # No xsdb number
             #"TTBBto4Q_TuneCP5_13p6TeV" : , # No xsdb number
             #"TTBBtoLNu2Q_TuneCP5_13p6TeV" : , # No xsdb number
-            "TTLL_Bin-MLL-4to50_TuneCP5_13p6TeV" : 0.03949,
-            "TTLL_MLL-4to50_TuneCP5_13p6TeV" : 0.03949, # 22/23 sample - same cross section as above
-            "TTLL_Bin-MLL-50_TuneCP5_13p6TeV" : 0.08646,
-            "TTLL_MLL-50_TuneCP5_13p6TeV" : 0.08646, # 22/23 sample - same cross section as above
+            "TTLL_Bin-MLL-4to50_TuneCP5_13p6TeV" : 0.04423, # aN3LO, From tWZ analysis https://cms-alcm.web.cern.ch/notes/CMS-AN-2024-226/AN2024_226_v13.pdf
+            "TTLL_MLL-4to50_TuneCP5_13p6TeV" : 0.04423, # 22/23 sample - same cross section as above
+            "TTLL_Bin-MLL-50_TuneCP5_13p6TeV" : 0.09684, # aN3LO, From tWZ analysis https://cms-alcm.web.cern.ch/notes/CMS-AN-2024-226/AN2024_226_v13.pdf
+            "TTLL_MLL-50_TuneCP5_13p6TeV" : 0.09684, # 22/23 sample - same cross section as above
             "TTLNu-1Jets_TuneCP5_13p6TeV" : 0.2505,
 
             # See Lara's comment on issue #45 (https://twiki.cern.ch/twiki/bin/view/LHCPhysics/TtbarNNLO)
@@ -203,6 +225,7 @@ xsec_dict = {
             "TTWW_TuneCP5_13p6TeV" : 0.008203, # XSDB also lists 0.008191
             "TTWZ_TuneCP5_13p6TeV" : 0.002715,
             "TZQB-Zto2L-4FS_Bin-MLL-30_TuneCP5_13p6TeV" : 0.07968,
+            "TZQB-Zto2L-4FS_MLL-30_TuneCP5_13p6TeV" : 0.07968, # 22/23 sample - same cross section as above
             "VBS-SSWW-LL_TuneCP5_13p6TeV" : 0.002179,
             "VBS-SSWW_PolarizationLL_TuneCP5_13p6TeV" : 0.002179, # 22/23 sample - same cross section as above
             "VBS-SSWW-TL_TuneCP5_13p6TeV" : 0.01151,
@@ -302,6 +325,7 @@ xsec_dict = {
             # from twiki (https://twiki.cern.ch/twiki/bin/view/LHCPhysics/LHCHWG136TeVxsec_extrap)
             "TTH-Hto2B_Par-M-125_TuneCP5_13p6TeV" : 0.3334,
             "TTHto2B_M-125_TuneCP5_13p6TeV" : 0.3334, # 22/23 sample - same cross section as above
+            "TTH_Hto2B_M-125_TuneCP5_13p6TeV" : 0.3334, # 22/23 sample (2022/2022EE spelling) - same cross section as above
             "TTH-HtoNon2B_Par-M-125_TuneCP5_13p6TeV" : 0.2412,
             "TTHtoNon2B_M-125_TuneCP5_13p6TeV" : 0.2412, # 22/23 sample - same cross section as above
             "WminusH-WtoLNu-Hto2B_Par-M-125_TuneCP5_13p6TeV" : 0.0638,
@@ -342,7 +366,7 @@ xsec_dict = {
             "ZZto2L2Nu_TuneCP5_13p6TeV" : 1.031,
             "ZZto2L2Q_TuneCP5_13p6TeV" : 6.788,
             "ZZto2Nu2Q_TuneCP5_13p6TeV" : 4.826,
-            "ZZto4L_TuneCP5_13p6TeV" : 1.39,
+            "ZZto4L_TuneCP5_13p6TeV" : 1.529, # This is 1.39 (from HIG-25-015) * 1.1 k factor
             "ZZto4Q-1Jets_TuneCP5_13p6TeV" : 7.832,
             "ZZ_TuneCP5_13p6TeV" : 12.75, # XSDB Also quotes 12.85
             "ZZZ-5F_TuneCP5_13p6TeV" : 0.01591,
@@ -373,6 +397,21 @@ xsec_dict = {
             "DYto2L-2Jets_MLL-50_PTLL-400to600_2J_TuneCP5_13p6TeV": 0.4157,
             "DYto2L-2Jets_MLL-50_PTLL-600_2J_TuneCP5_13p6TeV": 0.07019,
 
+            ### Samples that are specific to 2022/23 v12 needed for ZZZ channel ###
+            # Values copied from the equivalent 2024/2025 entry above, where datasets differ only in naming
+            "GluGlutoContinto2Zto2E2Tau_TuneCP5_13p6TeV"  : 0.01061067,
+            "GluGlutoContinto2Zto2Mu2Tau_TuneCP5_13p6TeV" : 0.01061067,
+            "TWZ_TtoLNu_WtoLNu_Zto2L_DR1_TuneCP5_13p6TeV" : 0.00158,
+            "TTLNu-1Jets_TuneCP5CR1_13p6TeV"              : 0.2505,
+            # From SMP-24-015 (which points to HIG-24-013)
+            "GluGluHtoZZto4L_M-125_TuneCP5_13p6TeV"       : 0.01434,
+            # From XSDB
+            "WWZto4L2Nu_4F_TuneCP5_13p6TeV"                   : 0.002244,
+            "DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV"             : 6688.0,
+            "DYto2L-2Jets_MLL-10to50_TuneCP5_13p6TeV"         : 20950.0,
+            "WWto2L2Nu-2Jets_OS_noTop_EW-QCD_TuneCP5_13p6TeV" : 2.78,
+
+
         },
 
     },
@@ -402,6 +441,11 @@ xsec_dict = {
 
                 
         "bkg": {
+
+            # qq ZH from https://twiki.cern.ch/twiki/bin/view/LHCPhysics/CERNYellowReportPageAt13TeV#ZH_Process
+            # With H->ZZ BR of 0.0264, and nlep>=4 filter eff of 3*0.101*0.101*(1-0.101) + 0.101**3
+            "ZH_HToZZ_4LFilter_M125_TuneCP5_13TeV": 0.000574,
+
             # V+jets HT-binned, LO. GenXSecAnalyzer over the complete datasets via CRAB
             # (Maria Mazza 2026-09-16). Quoted to 4 s.f.: the GenXSecAnalyzer statistical
             # error is ~0.03%, but the production-to-production scatter dominates at ~0.5% (median 0.22%, max 0.83%). 
@@ -454,6 +498,9 @@ xsec_dict = {
             "ZJetsToQQ_HT-800toInf_TuneCP5_13TeV"                      : 12.99,
             "ZZTo2Nu2Q_5f_TuneCP5_13TeV"                               : 4.58725,
             #-----------------------------------------------------------------------------
+
+            # The number used in tWZ analysis (https://cms-alcm.web.cern.ch/notes/CMS-AN-2024-226/AN2024_226_v13.pdf)
+            "TTZToLLNuNu_M-10_TuneCP5_13TeV"                           : 0.31512,
         
             #AN-23-016 v15 (https://cms.cern.ch/iCMS/analysisadmin/cadilines?line=HIG-24-003)
             "TTTo2L2Nu_TuneCP5_13TeV"                                  : 88.29,
@@ -464,7 +511,6 @@ xsec_dict = {
             "EWKWMinus2Jets_WToLNu_M-50_TuneCP5_withDipoleRecoil_13TeV": 32.26,
             "EWKWPlus2Jets_WToLNu_M-50_TuneCP5_withDipoleRecoil_13TeV" : 39.33,
             "TTWJetsToLNu_TuneCP5_13TeV"                               : 0.2043,
-            "TTZToLLNuNu_M-10_TuneCP5_13TeV"                           : 0.2529,
             "TTbb_4f_TTTo2L2Nu"                                        : 0.04,
             "TTbb_4f_TTToSemiLeptonic"                                 : 0.62,
             "VBFWH_HToBB_WToLNu_M-125_dipoleRecoilOn_TuneCP5_13TeV"    : 0.02656,
@@ -479,7 +525,7 @@ xsec_dict = {
             "ZZJJTo4L_TuneCP5_13TeV"                                   : 0.00884,
             "ZZTo2L2Nu_TuneCP5_13TeV"                                  : 0.564,
             "ggZH_HToBB_ZToLL_M-125_TuneCP5_13TeV"                     : 0.0024614,
-            "ZZJJTo4L_EWKnotop_TuneCP5_13TeV"                          : 0.00884, 
+            "ZZJJTo4L_EWKnotop_TuneCP5_13TeV"                          : 0.0009922, # XSDB
             # for numbers below we use averages
             "WJetsToLNu_HT-70To100_TuneCP5_13TeV"                      : 1308.9025,
             "WJetsToLNu_HT-100To200_TuneCP5_13TeV"                     : 1324.85,
@@ -561,6 +607,11 @@ xsec_dict = {
             "DYJetsToLL_M-50_HT-1200to2500_TuneCP5_PSweights_13TeV": 0.1333,
             "DYJetsToLL_M-50_HT-2500toInf_TuneCP5_PSweights_13TeV" : 0.002987,
 
+            # From HIG-21-009 (1.1 k factor applied)
+            "ZZTo4L_TuneCP5_13TeV" : 1.3816,
+
+            # From XSDB (averaging the two values) 
+            "TTZToLL_M-1to10_TuneCP5_13TeV" : 0.0535, 
 
         }
     },
