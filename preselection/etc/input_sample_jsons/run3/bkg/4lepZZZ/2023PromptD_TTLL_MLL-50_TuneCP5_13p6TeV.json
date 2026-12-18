@@ -15,7 +15,7 @@
                 "shortname": "TTLL_MLL-50_TuneCP5_13p6TeV",
                 "do_ewk_corr": 0,
                 "local_prefix": "/cmsuf/data/store/user/phchang/skim/",
-                "sumw": 34466.46154514001
+                "sumw": 366863.89339960006
             }
         },
         "TTLL_MLL-50_TuneCP5_13p6TeV_amcatnlo-pythia8_Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6_ext1-v2_NANOAODSIM": {
@@ -33,7 +33,7 @@
                 "shortname": "TTLL_MLL-50_TuneCP5_13p6TeV",
                 "do_ewk_corr": 0,
                 "local_prefix": "/cmsuf/data/store/user/phchang/skim/",
-                "sumw": 332397.43185446004
+                "sumw": 366863.89339960006
             }
         }
     }
