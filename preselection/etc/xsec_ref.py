@@ -403,6 +403,8 @@ xsec_dict = {
             "GluGlutoContinto2Zto2Mu2Tau_TuneCP5_13p6TeV" : 0.01061067,
             "TWZ_TtoLNu_WtoLNu_Zto2L_DR1_TuneCP5_13p6TeV" : 0.00158,
             "TTLNu-1Jets_TuneCP5CR1_13p6TeV"              : 0.2505,
+            "ZHto2Zto4L_M125_TuneCP5_13p6TeV"             : 0.000616,
+            "ZH_Hto2Z_4LFilter_M-125_TuneCP5_13p6TeV"     : 0.000616,
             # From SMP-24-015 (which points to HIG-24-013)
             "GluGluHtoZZto4L_M-125_TuneCP5_13p6TeV"       : 0.01434,
             # From XSDB

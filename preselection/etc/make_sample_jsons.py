@@ -371,6 +371,24 @@ def main():
                 out_path, content = make_json_for_dataset(dataset_info, skim_path_for_ds[dataset_info['dataset_name']], kind, xsec_dict, skim_set_name, run_tag)
                 jsons_to_write.setdefault(out_path, {"samples": {}})["samples"].update(content["samples"])
 
+        # A base sample and its ext1 share a json. They are one sample split across two
+        # productions, so both must be normalised by their COMBINED sumw. Left per-dataset,
+        # each would reproduce the full yield on its own and the sum would be double counted.
+        for out_path in jsons_to_write:
+            samples = jsons_to_write[out_path]["samples"]
+            if len(samples) < 2: continue # No ext partner, nothing to combine
+            # Data has no generator weights. Check kind, not data's placeholder sumw of 0
+            is_data = False
+            for dataset_name in samples:
+                if samples[dataset_name]["metadata"]["kind"] == "data": is_data = True
+            if is_data: continue
+            sumw_total = 0.0
+            for dataset_name in samples:
+                sumw_total = sumw_total + samples[dataset_name]["metadata"]["sumw"]
+            print(f"  Combining sumw over {len(samples)} datasets for {os.path.basename(out_path)}")
+            for dataset_name in samples:
+                samples[dataset_name]["metadata"]["sumw"] = sumw_total
+
         # This skim set is complete: write all of its jsons
         print(f"\nWriting {len(jsons_to_write)} jsons for skim set {skim_set_name}")
         for out_path, content in jsons_to_write.items():
