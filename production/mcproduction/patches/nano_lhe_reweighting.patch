@@ -1,0 +1,14 @@
+--- a/PhysicsTools/NanoAOD/plugins/GenWeightsTableProducer.cc
++++ b/PhysicsTools/NanoAOD/plugins/GenWeightsTableProducer.cc
+@@ -635,7 +635,10 @@
+           if (lheDebug)
+             std::cout << lines[iLine];
+           auto foundWeightGroup = std::regex_search(lines[iLine], groups, ismg26x ? weightgroupmg26x : weightgroup);
+-          if (foundWeightGroup || preScaleVariationGroup) {
++          // Weights outside a group are only expected on "<weight ...>" lines. Other lines (blank
++          // ones, or the start of the reweighting group) must not open a scale variation group.
++          bool isUngroupedWeight = preScaleVariationGroup && lines[iLine].find("<weight ") != std::string::npos;
++          if (foundWeightGroup || isUngroupedWeight) {
+             std::string groupname;
+             if (foundWeightGroup) {
+               groupname = ismg26x ? groups.str(1) : groups.str(2);

@@ -1,1 +1,4 @@
 logs/
+/tasks/
+/pileup/
+/nano_releases/
