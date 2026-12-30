@@ -54,6 +54,15 @@ make_tarball () {
     if [ "${BASH_SOURCE[0]}" != "${0}" ]; then return 0; else exit 0; fi
 }
 
+# Errors do not stop make_gridpack by themselves ("set -e" is off while it runs),
+# so check the files that each step has to produce before going on.
+require_file () {
+    if [ ! -s "$1" ]; then
+        echo "ERROR: $2 failed, $1 is missing. No gridpack was made, see the messages above."
+        return 1
+    fi
+}
+
 make_gridpack () {
     echo "Starting job on " `date` #Only to display the starting of production date
     echo "Running on " `uname -a` #Only to display the machine where the job is running
@@ -275,7 +284,12 @@ make_gridpack () {
           #get needed BSM model
           if [[ $model = *[!\ ]* ]]; then
             echo "Loading extra model $model"
-            wget --no-check-certificate http://uaf-4.t2.ucsd.edu/~aaarora/$model
+            # models have to be in the models folder of this repository
+            if [ ! -s $PRODHOME/models/$model ]; then
+              echo "ERROR: extra model $model is not in $PRODHOME/models. No gridpack was made."
+              exit 1
+            fi
+            cp $PRODHOME/models/$model .
             cd models
             if [[ $model == *".zip"* ]]; then
               unzip ../$model
@@ -288,7 +302,7 @@ make_gridpack () {
             fi
             cd ..
           fi
-        done
+        done || return 1
       fi
     
       cd $WORKDIR
@@ -472,11 +486,9 @@ make_gridpack () {
     #################################
     script_dir="${PRODHOME}/Utilities/scripts"
     if [ ! -d "$script_dir" ]; then
-      if ! [ -x "$(command -v git)" ]; then
-        script_dir=${PRODHOME%genproductions*}/genproductions/Utilities/scripts
-      else
-        script_dir=$(git rev-parse --show-toplevel)/Utilities/scripts
-      fi
+      # genproductions is a folder of a larger repository, so do not look for
+      # the scripts at the top level of the git repository
+      script_dir="${PRODHOME}/../../Utilities/scripts"
     fi
     
     prepare_run_card $name $CARDSDIR $is5FlavorScheme $script_dir $isnlo
@@ -591,6 +603,7 @@ make_gridpack () {
       echo "finished pilot run"
     
       cd $WORKDIR
+      require_file processtmp/pilotrun_gridpack.tar.gz "integration" || return 1
       
     #   echo "creating debug tarball"
     #   cp ${LOGFILE} ./gridpack_generation.log
@@ -613,12 +626,17 @@ make_gridpack () {
       # as of mg29x, it does not generate any event if 'True = gridpack' in the run card
       # generate a few events manually
       ./run.sh 1000 234567 # nevents seed
+      require_file events.lhe.gz "event generation test" || return 1
       mv events.lhe.gz $WORKDIR/unweighted_events.lhe.gz
 
       # precompile reweighting if necessary
       if [ -e $CARDSDIR/${name}_reweight_card.dat ]; then
           echo "preparing reweighting step"
           prepare_reweight $isnlo $WORKDIR $scram_arch $CARDSDIR/${name}_reweight_card.dat
+	  if [ -z "$(find $WORKDIR/process/madevent -path '*rw_me*' -name '*matrix*py*.so')" ]; then
+	      echo "ERROR: reweighting preparation failed, its code was not compiled. No gridpack was made, see the messages above."
+	      return 1
+	  fi
 	  extract_width $isnlo $WORKDIR $CARDSDIR ${name}
       fi
       
@@ -661,6 +679,7 @@ make_gridpack () {
     fi
     
     pdfSysArgs=$(python3 ${script_dir}/getMG5_aMC_PDFInputs.py -f systematics -c run3 $pdfExtraArgs)
+    if [ -z "$pdfSysArgs" ]; then echo "ERROR: could not read the list of PDF sets. No gridpack was made."; return 1; fi
     sed -i s/PDF_SETS_REPLACE/${pdfSysArgs}/g runcmsgrid.sh
     
     
