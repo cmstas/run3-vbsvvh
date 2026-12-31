@@ -144,7 +144,7 @@ for f in campaigns/Run3Summer2*.sh campaigns/RunIII2024*.sh; do
     for SIGNAL in VBSWWH_OS VBSWWH_SS VBSWZH VBSZZH; do
         GRIDPACK=$FOLDER/$(gfal-ls $FOLDER | grep "^${SIGNAL}_")
         ./submit.sh -g $GRIDPACK -c $(basename $f .sh) -s ${SIGNAL}_$POINT \
-            -t my_production -n 100 -j 5 --dry-run
+            -t my_production -j 5 --dry-run
     done
 done
 ```
@@ -152,9 +152,14 @@ done
 Remove `--dry-run` to submit. Some advice:
 
 - **Start small.** Submit 5 jobs per sample and look at the NanoAOD files. Then
-  submit the rest with `-j 995 --first-job 5`. The job number is part of the file
-  name, so the new jobs have to continue after the old ones.
-- **Time.** 100 events of 2024 take about one hour. A job may take at most one day.
+  submit the rest with `-j 95 --first-job 5`. The job number is part of the file
+  name, so the new jobs have to continue after the old ones. This makes 100 jobs
+  with 1000 events each, so 100,000 events per sample.
+- **Job size.** By default a job makes 1000 events on 4 cores. We expect about 5
+  hours, and longer on slow machines. A job may take at most one day. Much smaller
+  jobs waste computing time, because every job needs some time to start its
+  programs. Do not use 1 core: lxplus gives one core for every 3 GB of memory, and
+  these jobs ask for 5 GB, so they would block a second core without using it.
 - **The tag** (`-t`) is the name of the production and a folder in the output path:
   `OUTPUT_BASE/TAG/CAMPAIGN/SAMPLE/{MINIAOD,NANOAOD,logs}/`. Use the same tag for all
   samples that belong together.

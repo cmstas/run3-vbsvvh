@@ -10,20 +10,20 @@ Usage: $0 -g GRIDPACK -c CAMPAIGN -s SAMPLE -t TAG [options]
   -c, --campaign NAME    one of: $(cd "$MCPROD_DIR/campaigns" && ls | sed 's/\.sh$//' | tr '\n' ' ')
   -s, --sample NAME      sample name, e.g. VBSWWH_OS_C2V_1p0_C3_1p0
   -t, --tag TAG          name of this production, used in the output path
-  -n, --events N         events per job (default 100)
+  -n, --events N         events per job (default 1000)
   -j, --jobs N           number of jobs (default 1)
       --first-job N      number of the first job (default 0). To add events to a
                          sample, continue from the last job number that was used:
                          the number is part of the output file names.
-      --threads N        threads (and CPUs) per job, at most 10 (default 1)
-      --memory MB        memory per job (default 5000, plus 1500 per extra thread)
+      --threads N        threads (and CPUs) per job, at most 10 (default 4)
+      --memory MB        memory per job (default 3000 per thread, at least 5000)
       --flavour NAME     maximum run time (default tomorrow, which is 1 day)
       --dry-run          check everything, but do not take seeds and do not submit
 U
     exit "${1:-1}"
 }
 
-GRIDPACK= CAMPAIGN= SAMPLE= TAG= EVENTS=100 JOBS=1 FIRST_JOB=0 THREADS=1 MEMORY= FLAVOUR=tomorrow DRY_RUN=false
+GRIDPACK= CAMPAIGN= SAMPLE= TAG= EVENTS=1000 JOBS=1 FIRST_JOB=0 THREADS=4 MEMORY= FLAVOUR=tomorrow DRY_RUN=false
 while [ $# -gt 0 ]; do
     case $1 in
         -g|--gridpack) GRIDPACK=$2; shift 2 ;;
@@ -42,7 +42,7 @@ while [ $# -gt 0 ]; do
     esac
 done
 [ -n "$GRIDPACK" ] && [ -n "$CAMPAIGN" ] && [ -n "$SAMPLE" ] && [ -n "$TAG" ] || usage
-: "${MEMORY:=$(( 5000 + 1500 * (THREADS - 1) ))}"
+: "${MEMORY:=$(( THREADS > 1 ? 3000 * THREADS : 5000 ))}"
 load_campaign "$MCPROD_DIR/campaigns/$CAMPAIGN.sh"
 
 # Check everything the jobs need before submitting
