@@ -1,0 +1,6 @@
+import model HHVBF_UFO-4FSZeroYukawa
+
+generate p p > w+ w+ h j j QCD=0
+add process p p > w- w- h j j QCD=0
+
+output VBSWWH_SS_VBSCuts_13TeV_4f_LO_MG_2_9_18_c2v_1p5_c3_1p0_c2Vc3scan -nojpeg

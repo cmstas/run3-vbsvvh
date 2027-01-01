@@ -1,0 +1,152 @@
+change helicity False 
+change rwgt_dir rwgt
+# C3 = -14.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m14p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -14.0
+# C3 = -13.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m13p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -13.0
+# C3 = -12.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m12p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -12.0
+# C3 = -11.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m11p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -11.0
+# C3 = -10.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m10p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -10.0
+# C3 = -9.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m9p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -9.0
+# C3 = -8.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m8p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -8.0
+# C3 = -7.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m7p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -7.0
+# C3 = -6.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m6p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -6.0
+# C3 = -5.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m5p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -5.0
+# C3 = -4.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m4p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -4.0
+# C3 = -3.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m3p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -3.0
+# C3 = -2.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m2p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -2.0
+# C3 = -1.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_m1p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 -1.0
+# C3 = 0.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_0p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 0.0
+# C3 = 1.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_1p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 1.0
+# C3 = 2.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_2p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 2.0
+# C3 = 3.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_3p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 3.0
+# C3 = 4.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_4p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 4.0
+# C3 = 5.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_5p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 5.0
+# C3 = 6.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_6p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 6.0
+# C3 = 7.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_7p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 7.0
+# C3 = 8.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_8p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 8.0
+# C3 = 9.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_9p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 9.0
+# C3 = 10.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_10p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 10.0
+# C3 = 11.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_11p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 11.0
+# C3 = 12.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_12p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 12.0
+# C3 = 13.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_13p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 13.0
+# C3 = 14.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_14p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 14.0
+# C3 = 15.0
+launch --rewgt_name=scan_CV_1p0_C2V_1p0_C3_15p0
+set NEW 1 1.0
+set NEW 2 1.0
+set NEW 3 15.0

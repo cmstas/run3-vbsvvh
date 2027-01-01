@@ -1,0 +1,5 @@
+import model HHVBF_UFO_C2W_C2Z-4FSZeroYukawa
+
+generate p p > z z h j j QCD=0
+
+output VBSZZH_C2W_1p0_C2Z_1p0_C3_1p0_13p6TeV_4f_LO -nojpeg
