@@ -69,6 +69,9 @@ if hasattr(process, 'RandomNumberGeneratorService'):
 P
 fi
 
+# The 2017 trigger release crashes in the first events if it has more than one
+# thread. It has only one stream, so more threads hardly make it faster.
+if [ "$STEP" = HLT ] && [[ $RELEASE == CMSSW_9_4_* ]]; then THREADS=1; fi
 ARGS=(); [ "$THREADS" -gt 1 ] && ARGS=(--numThreads "$THREADS")
 cmsRun "${ARGS[@]}" "$CFG" || die "cmsRun failed for $STEP"
 [ -s "$STEP.root" ] || die "$STEP.root was not produced"
